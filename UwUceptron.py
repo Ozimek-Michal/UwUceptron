@@ -1,4 +1,5 @@
 import os
+import string
 from random import shuffle
 
 
@@ -44,31 +45,37 @@ class Perceptron:
                 self.delta(x, d, self.classify(x))
 
 
-def read_valid_file(filename: str):
-    if not filename.endswith(".txt") or not os.path.isfile(filename):
-        return False
-    else:
-        return True
-
 def teach(training_data: [], test_data: [], Uwuceptron: Perceptron):
     return
 
+def read_valid_file():
+    data = []
+    while file := input("Enter data file (or press Enter to quit): "):
+        try:
+            if not file.endswith(".txt"):
+                file += ".txt"
+            with open(file, "r") as f:
+                for line in f:
+                    data.append(line.strip().split(","))
+            break
+        except (FileNotFoundError, PermissionError):
+            print("Try another file.")
+            continue
+        except Exception as e:
+            print(e)
+    return data
 
 
 
 
 def main():
-    data = []
-    while read_valid_file(file := input("Enter data file: ")):
-        with open(file, "r") as f:
-            for line in f:
-                data.append(line)
-    atributecount = len(data[0].split(","))
+    data = read_valid_file()
+    atributecount = len(data[0])-1
     data.pop(0)
-    for vector, i in enumerate(data):
-        print(i)
-    uwuceptron = Perceptron(atributecount)
+
     shuffle(data)
+    uwuceptron = Perceptron(atributecount)
+
     teach(data[0:int(0.6 * len(data))], data[int(0.6 * len(data)):], uwuceptron)
 
 
