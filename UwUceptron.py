@@ -49,6 +49,19 @@ def teach(training_data: [], Uwuceptron: Perceptron):
     for vector in training_data:
         Uwuceptron.learn(vector[:-1], vector[-1])
 
+def check_accuracy(test_data: [], Uwuceptron: Perceptron):
+    correct = 0
+    for vector in test_data:
+        if Uwuceptron.classify(vector[:-1]) == vector[-1]:
+            print("Predicted answer: " + str(Uwuceptron.classify(vector[:-1])) + "\n Correct answer: " + str(vector[-1]))
+            print("My prediction is correct! ✧｡٩(ˊᗜˋ )و✧*｡", end='\n\n')
+            correct += 1
+
+
+    print("Accuracy:", correct / len(test_data) * 100)
+
+
+
 def read_valid_file():
     data = []
     while file := input("Enter data file (or press Enter to quit): "):
@@ -59,7 +72,7 @@ def read_valid_file():
             with open(file, "r") as f:
                 for line in f:
                     try:
-                        data.append([float(x) for x in line.strip().split(",")[:-1]] + [1 if line.strip().split(',')[-1] == 'Iris setosa' else 0])
+                        data.append([float(x) for x in line.strip().split(",")[:-1]] + [1 if line.strip().split(',')[-1] == 'Iris-setosa' else 0])
                     except ValueError:
                         continue
             break
@@ -79,9 +92,10 @@ def main():
     data.pop(0)
 
     shuffle(data)
-    uwuceptron = Perceptron(atributecount)
+    uwuceptron = Perceptron(atributecount, 5)
 
     teach(data[0:int(0.6 * len(data))], uwuceptron)
+    check_accuracy(data[int(0.6 * len(data)):], uwuceptron)
 
 
 
