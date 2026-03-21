@@ -45,8 +45,9 @@ class Perceptron:
                 self.delta(x, d, self.classify(x))
 
 
-def teach(training_data: [], test_data: [], Uwuceptron: Perceptron):
-    return
+def teach(training_data: [], Uwuceptron: Perceptron):
+    for vector in training_data:
+        Uwuceptron.learn(vector[:-1], vector[-1])
 
 def read_valid_file():
     data = []
@@ -54,9 +55,13 @@ def read_valid_file():
         try:
             if not file.endswith(".txt"):
                 file += ".txt"
+
             with open(file, "r") as f:
                 for line in f:
-                    data.append(line.strip().split(","))
+                    try:
+                        data.append([float(x) for x in line.strip().split(",")[:-1]] + [1 if line.strip().split(',')[-1] == 'Iris setosa' else 0])
+                    except ValueError:
+                        continue
             break
         except (FileNotFoundError, PermissionError):
             print("Try another file.")
@@ -76,7 +81,7 @@ def main():
     shuffle(data)
     uwuceptron = Perceptron(atributecount)
 
-    teach(data[0:int(0.6 * len(data))], data[int(0.6 * len(data)):], uwuceptron)
+    teach(data[0:int(0.6 * len(data))], uwuceptron)
 
 
 
